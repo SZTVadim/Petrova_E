@@ -4,14 +4,16 @@
 def log_execution(funk):
     def wrapper(*args, **kwargs):
         print("Функция запущена")
-        funk(*args, **kwargs)
+        result = funk(*args, **kwargs)
+        print(result)
         print("Функция завершена")
+        return result
     return wrapper
 
 
 @log_execution
 def calculate_sum(a, b):
-    print(a + b)
+    return a + b
 
 
 calculate_sum(5, 3)
@@ -33,7 +35,7 @@ class Book:
     def price(self, value):
         if value < 0:
             print("Ошибка: цена не может быть отрицательной!")
-        elif value > 1000:
+        elif value > 10000:
             print("Ошибка: максимальная цена 10000 рублей!")
         else:
             self.__price = value
@@ -43,10 +45,8 @@ class Book:
         title, author = book_str.split("|")
         return cls(title, author)
 
-
-def get_info(self):
-    return (f"Книга '{self.title}' автор {self.author}, "
-            f"цена {self.price} руб.")
+    def get_info(self):
+        return f"Книга '{self.title}' автор {self.author}, цена {self.price} руб."
 
 
 book1 = Book("1984", "Оруэлл")
@@ -55,5 +55,5 @@ book1.price = 500
 book2.price = 750
 book1.price = -100
 book1.price = 15000
-print(get_info(book1))
-print(get_info(book2))
+print(book1.get_info())
+print(book2.get_info())
