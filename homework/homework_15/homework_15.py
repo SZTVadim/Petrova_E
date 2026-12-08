@@ -18,6 +18,7 @@ def service_tickets(total):
     for number in range(1, total + 1):
         yield f"Талон №{number}"
 
+
 tickets = service_tickets(3)
 
 print(next(tickets))
